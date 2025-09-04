@@ -20,7 +20,7 @@
 <script>
     let nb_visit_element = document.getElementById('nb-visit');
     let last_visit_element = document.getElementById('last-visit');
-    fetch('http://localhost:8080/api').then((response) => {
+    fetch('/api').then((response) => {
         response.json().then((json) => {
             nb_visit_element.innerText = json.nb_visit;
             last_visit_element.innerText = json.last_visit;

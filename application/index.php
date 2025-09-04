@@ -13,7 +13,6 @@ $result = $mysqli->query("SELECT * FROM user_visit");
 $rows = $result->fetch_all();
 
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
 
 echo json_encode([
     'nb_visit' => count($rows),
