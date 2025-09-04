@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Architecture 3 Tiers</title>
+</head>
+<body>
+<h1>
+    Architecture 3 Tiers
+</h1>
+<section>
+    <article>
+        Nombre de visite sur le site: <b id="nb-visit"></b>
+    </article>
+    <article>
+        Date de la dernière visite: <b id="last-visit"></b>
+    </article>
+</section>
+</body>
+<script>
+    let nb_visit_element = document.getElementById('nb-visit');
+    let last_visit_element = document.getElementById('last-visit');
+    fetch('http://localhost:8080/api').then((response) => {
+        response.json().then((json) => {
+            nb_visit_element.innerText = json.nb_visit;
+            last_visit_element.innerText = json.last_visit;
+        });
+    });
+</script>
+</html>
