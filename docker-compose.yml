@@ -14,8 +14,8 @@ services:
     volumes:
       - ./application/index.php:/var/www/public/index.php
     environment:
-      DATABASE: $DATABASE
-      ROOT_PASSWORD: $ROOT_PASSWORD
+      MARIADB_DATABASE: $DATABASE
+      MARIADB_ROOT_PASSWORD: $ROOT_PASSWORD
     depends_on:
       - data
 

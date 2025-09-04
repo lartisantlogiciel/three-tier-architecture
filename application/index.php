@@ -3,8 +3,8 @@
 $mysqli = new mysqli(
     "data",
     "root",
-    getenv('ROOT_PASSWORD'),
-    getenv('DATABASE')
+    getenv('MARIADB_ROOT_PASSWORD'),
+    getenv('MARIADB_DATABASE')
 );
 
 $mysqli->query("INSERT INTO user_visit VALUES (CURRENT_TIMESTAMP)");
