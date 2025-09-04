@@ -14,16 +14,16 @@ services:
     volumes:
       - ./application/index.php:/var/www/public/index.php
     environment:
-      MARIADB_DATABASE: $DATABASE
-      MARIADB_ROOT_PASSWORD: $ROOT_PASSWORD
+      MARIADB_DATABASE: $MARIADB_DATABASE
+      MARIADB_ROOT_PASSWORD: $MARIADB_ROOT_PASSWORD
     depends_on:
       - data
 
   data:
     image: mariadb:latest
     environment:
-      MARIADB_DATABASE: $DATABASE
-      MARIADB_ROOT_PASSWORD: $ROOT_PASSWORD
+      MARIADB_DATABASE: $MARIADB_DATABASE
+      MARIADB_ROOT_PASSWORD: $MARIADB_ROOT_PASSWORD
     volumes:
       - ./data/init.sql:/docker-entrypoint-initdb.d/init.sql:z
     ports:
