@@ -17,31 +17,38 @@ services:
     build: application
     volumes:
       - ./application/index.php:/var/www/public/index.php
-    environment:
-      MARIADB_DATABASE: $MARIADB_DATABASE
-      MARIADB_ROOT_PASSWORD: $MARIADB_ROOT_PASSWORD
+    env_file:
+      - .env
     depends_on:
       - data
     networks:
       - frontend
       - backend
+    deploy:
+      replicas: 2
+      update_config:
+        parallelism: 1
+        delay: 10s
 
   data:
     image: mariadb:latest
-    environment:
-      MARIADB_DATABASE: $MARIADB_DATABASE
-      MARIADB_ROOT_PASSWORD: $MARIADB_ROOT_PASSWORD
+    env_file:
+      - .env
     volumes:
-      - ./data/init.sql:/docker-entrypoint-initdb.d/init.sql:z
-      - mariadb_data:/var/lib/mysql
+      - three-tier-architecture_mariadb_data:/var/lib/mysql
     networks:
       - backend
+    deploy:
+      placement:
+        constraints:
+          - node.role == manager
+
+
+
 
 networks:
   frontend:
-    driver: bridge
   backend:
-    driver: overlay
 
 volumes:
   mariadb_data:
